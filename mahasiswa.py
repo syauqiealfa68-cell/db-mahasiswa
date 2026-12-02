@@ -4,20 +4,14 @@ import re
 import streamlit as st
 import mysql.connector
 import pandas as pd
-
+from database import koneksi
 
 # =====================
 # FUNGSI BANTU
 # =====================
 
 def get_connection():
-    return mysql.connector.connect(
-        host="localhost",
-        port=3306,
-        user="root",
-        password="",
-        database="db_mahasiswa"
-    )
+    return koneksi()
 
 
 def validasi_data(nim, nama, program_studi, email, cek_nim=True):
