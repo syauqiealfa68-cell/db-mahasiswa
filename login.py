@@ -135,8 +135,8 @@ if not st.session_state["login"]:
                         )
                     else:
                         sql = """
-                            INSERT INTO users (nama, username, password)
-                            VALUES (%s, %s, %s)
+                            INSERT INTO users (id, nama, username, password)
+                            VALUES (NEXTVAL(users_id_seq), %s, %s, %s)
                         """
                         cursor.execute(sql, (nama, username, password))
                         db.commit()
