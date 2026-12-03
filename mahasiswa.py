@@ -503,65 +503,6 @@ def tampilkan_menu():
         else:
             st.warning("Belum ada data mahasiswa!")
 
-        # HAPUS MAHASISWA
-    elif pilihan == "Hapus Mahasiswa":
-
-        st.title("Hapus Data Mahasiswa")
-
-        db = get_connection()
-        cursor = db.cursor()
-
-        try:
-            cursor.execute(
-                "SELECT nim, nama, program_studi, semester, email FROM mahasiswa"
-            )
-            data = cursor.fetchall()
-
-            if data:
-                daftar_nim = [row[0] for row in data]
-
-                nim = st.selectbox("Pilih NIM Mahasiswa", daftar_nim)
-
-                cursor.execute(
-                    "SELECT nim, nama, program_studi, semester, email "
-                    "FROM mahasiswa WHERE nim=%s",
-                    (nim,)
-                )
-                mhs = cursor.fetchone()
-
-                st.subheader("Detail Mahasiswa")
-                st.write("NIM:", mhs[0])
-                st.write("Nama:", mhs[1])
-                st.write("Program Studi:", mhs[2])
-                st.write("Semester:", mhs[3])
-                st.write("Email:", mhs[4])
-
-                konfirmasi = st.checkbox(
-                    "Saya yakin ingin menghapus data ini."
-                )
-
-                if st.button("Hapus Data"):
-                    if konfirmasi:
-                        cursor.execute(
-                            "DELETE FROM mahasiswa WHERE nim=%s",
-                            (nim,)
-                        )
-                        db.commit()
-                        st.success("Data mahasiswa berhasil dihapus!")
-                        st.rerun()
-                    else:
-                        st.warning("Centang konfirmasi terlebih dahulu.")
-
-            else:
-                st.info("Belum ada data mahasiswa.")
-
-        except mysql.connector.Error as e:
-            st.error("Terjadi kesalahan database: " + str(e))
-
-        finally:
-            cursor.close()
-            db.close()
-
     # LOGOUT
     elif pilihan == "Logout":
 
