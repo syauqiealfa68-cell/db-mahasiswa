@@ -100,7 +100,6 @@ def tampilkan_menu():
             "Simpan Data",
             "Lihat Data",
             "Edit Data Mahasiswa",
-            "Hapus Data Mahasiswa",
             "Logout"
         ]
     )
